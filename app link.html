@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Academic Comeback</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #d9e4f5, #f0f4ff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #0d47a1;
+      margin-top: 40px;
+      animation: slideIn 1s ease-out;
+    }
+
+    .form-container {
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      padding: 40px 30px;
+      width: 90%;
+      max-width: 500px;
+      margin-top: 30px;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    input[type="text"] {
+      width: 90%;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #1565c0;
+      outline: none;
+    }
+
+    input[type="submit"] {
+      background-color: #0d47a1;
+      color: white;
+      padding: 12px 30px;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background-color 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #1565c0;
+    }
+
+    .prediction {
+      font-size: 1.3em;
+      color: green;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+
+    .model-info {
+      text-align: center;
+      margin-top: 30px;
+      background-color: #ffffffcc;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease-in;
+    }
+
+    .model-info h3 {
+      color: #0d47a1;
+      margin-bottom: 8px;
+    }
+
+    img {
+      width: 120px;
+      margin: 40px 0 20px;
+      filter: drop-shadow(0 0 5px rgba(0,0,0,0.1));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Animations */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Academic Comeback</h1>
+
+  <div class="form-container">
+    <form action="/predict" method="post">
+      <input type="text" name="sleep" placeholder="Sleep Hours"><br>
+      <input type="text" name="study" placeholder="Study Hours"><br>
+      <input type="text" name="extra" placeholder="Extracurricular Hours"><br>
+      <input type="submit" value="Predict CGPA">
+    </form>
+
+    {% if prediction %}
+      <div class="prediction">
+        Predicted CGPA: {{ prediction }}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Model Information -->
+  <div class="model-info">
+    <h3>Model Info</h3>
+    <p>This prediction uses a <strong>Linear Regression</strong> model with an accuracy of <strong>0.51</strong>.</p>
+  </div>
+
+  <img src="https://cdn-icons-png.flaticon.com/512/3039/3039436.png" alt="Machine Learning Icon">
+
+</body>
+</html>
